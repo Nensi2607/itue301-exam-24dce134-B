@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/useAuth'
+import { apiRequest } from '../services/api'
 import './BookParcelPage.css'
 
 const hubs = [
@@ -12,13 +15,58 @@ function BookParcelPage() {
   const [destinationCity, setDestinationCity] = useState('')
   const [weightKg, setWeightKg] = useState('1')
   const [serviceType, setServiceType] = useState('standard')
-  const [submitted, setSubmitted] = useState(false)
+  const [booking, setBooking] = useState(false)
+  const [bookingError, setBookingError] = useState('')
+  const [trackingId, setTrackingId] = useState('')
+  const { token, logout } = useAuth()
+  const navigate = useNavigate()
 
   const estimatedCharge = Math.round((50 + 20 * Number(weightKg)) * (serviceType === "express" ? 1.5 : 1))
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
-    setSubmitted(true)
+    setBooking(true)
+    setBookingError('')
+    setTrackingId('')
+
+    try {
+      const response = await apiRequest('/parcels', {
+        method: 'POST',
+        token,
+        body: JSON.stringify({
+          originHub,
+          destinationCity: destinationCity.trim(),
+          weightKg: Number(weightKg),
+          serviceType,
+        }),
+      })
+
+      if (response.status === 401) {
+        logout()
+        navigate('/', { replace: true })
+        return
+      }
+
+      const responseData = await response.json()
+      if (!response.ok) {
+        throw new Error(responseData.message || 'Unable to book your parcel. Please try again.')
+      }
+
+      const createdParcel = responseData.parcel
+        ?? responseData.data?.parcel
+        ?? responseData.data
+        ?? responseData
+
+      if (!createdParcel.trackingId) {
+        throw new Error('The server did not return a tracking ID.')
+      }
+
+      setTrackingId(createdParcel.trackingId)
+    } catch (requestError) {
+      setBookingError(requestError.message || 'Unable to book your parcel. Please try again.')
+    } finally {
+      setBooking(false)
+    }
   }
 
   return (
@@ -49,7 +97,7 @@ function BookParcelPage() {
           <label htmlFor="destination-city">Destination city</label>
           <input
             id="destination-city"
-            onChange={(event) => { setDestinationCity(event.target.value); setSubmitted(false) }}
+            onChange={(event) => { setDestinationCity(event.target.value); setTrackingId('') }}
             placeholder="Where should we deliver?"
             required
             value={destinationCity}
@@ -62,7 +110,7 @@ function BookParcelPage() {
                 id="weight-kg"
                 max="30"
                 min="0.1"
-                onChange={(event) => { setWeightKg(event.target.value); setSubmitted(false) }}
+                onChange={(event) => { setWeightKg(event.target.value); setTrackingId('') }}
                 required
                 step="0.1"
                 type="number"
@@ -73,7 +121,7 @@ function BookParcelPage() {
               <label htmlFor="service-type">Service type</label>
               <select
                 id="service-type"
-                onChange={(event) => { setServiceType(event.target.value); setSubmitted(false) }}
+                onChange={(event) => { setServiceType(event.target.value); setTrackingId('') }}
                 value={serviceType}
               >
                 <option value="standard">Standard</option>
@@ -82,12 +130,13 @@ function BookParcelPage() {
             </div>
           </div>
 
-          <button className="primary-button booking-submit" type="submit">
-            Confirm booking <span aria-hidden="true">→</span>
+          <button className="primary-button booking-submit" disabled={booking} type="submit">
+            {booking ? 'Booking…' : 'Confirm booking'} <span aria-hidden="true">→</span>
           </button>
-          {submitted && (
+          {bookingError && <p className="booking-error" role="alert">{bookingError}</p>}
+          {trackingId && (
             <p className="booking-success" role="status">
-              Demo booking ready from {originHub}. Estimated charge: ₹{estimatedCharge}.
+              Parcel booked successfully. Tracking ID: <strong>{trackingId}</strong>
             </p>
           )}
         </form>

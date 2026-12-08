@@ -4,6 +4,13 @@
   background: var(--cream);
 }
 
+.agent-loading {
+  padding: 70px 20px;
+  color: var(--brown);
+  font-size: 14px;
+  text-align: center;
+}
+
 .site-footer {
   display: flex;
   justify-content: space-between;

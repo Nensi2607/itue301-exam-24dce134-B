@@ -131,6 +131,25 @@
   line-height: 1.5;
 }
 
+.booking-success strong {
+  color: #245c39;
+}
+
+.booking-error {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 7px;
+  color: #9a4037;
+  background: #fff0ed;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.booking-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
 .estimate-card {
   padding: 27px 25px;
   border-radius: 15px;
