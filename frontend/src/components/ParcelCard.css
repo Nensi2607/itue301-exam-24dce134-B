@@ -1,0 +1,120 @@
+.parcel-card {
+  padding: 24px 27px 19px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--white);
+  box-shadow: 0 8px 26px rgba(57, 39, 27, 0.035);
+}
+
+.parcel-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.parcel-card h3 {
+  margin: 4px 0 0;
+  color: var(--brown-dark);
+  font-family: var(--display);
+  font-size: 19px;
+  letter-spacing: -0.3px;
+}
+
+.parcel-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.status-badge {
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status-booked {
+  color: #285d9c;
+  background: #e7f1ff;
+}
+
+.status-in-transit {
+  color: #a45b11;
+  background: #fff0dc;
+}
+
+.status-out-for-delivery {
+  color: #7145a3;
+  background: #f0e9fa;
+}
+
+.status-delivered {
+  color: #31704a;
+  background: #e5f4e9;
+}
+
+.status-cancelled {
+  color: #686868;
+  background: #ececec;
+}
+
+.parcel-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px 0;
+}
+
+.parcel-details strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brown-dark);
+  font-size: 14px;
+  font-weight: 650;
+  text-transform: capitalize;
+}
+
+.express-tag {
+  padding: 3px 6px;
+  border-radius: 4px;
+  color: #9c4d2e;
+  background: #fae9df;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.cancel-button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 7px;
+  color: #94513c;
+  background: #fbf1ed;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancel-button:hover {
+  background: #f6e2d9;
+}
+
+@media (max-width: 600px) {
+  .parcel-card {
+    padding: 20px;
+  }
+
+  .parcel-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+}

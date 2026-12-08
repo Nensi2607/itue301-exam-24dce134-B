@@ -1,0 +1,258 @@
+.booking-page,
+.parcels-page,
+.agent-page {
+  width: min(100%, 1080px);
+  margin: 0 auto;
+  padding: 59px 30px 75px;
+  box-sizing: border-box;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--clay);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.page-heading h1 {
+  margin: 9px 0 6px;
+  color: var(--brown-dark);
+  font-family: var(--display);
+  font-size: clamp(38px, 5vw, 48px);
+  font-weight: 600;
+  letter-spacing: -1.8px;
+}
+
+.page-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.heading-stamp {
+  width: 83px;
+  height: 83px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e4d7c8;
+  border-radius: 50%;
+  color: var(--clay);
+  font-size: 25px;
+  line-height: 1;
+  transform: rotate(9deg);
+}
+
+.heading-stamp span {
+  margin-top: 4px;
+  color: var(--brown);
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(250px, 0.8fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.booking-card {
+  padding: 31px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--white);
+  box-shadow: 0 9px 28px rgba(57, 39, 27, 0.035);
+}
+
+.form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 29px;
+}
+
+.step-number {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--clay);
+  background: #f8eee7;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-section-title h2 {
+  margin: 0 0 4px;
+  color: var(--brown-dark);
+  font-family: var(--display);
+  font-size: 18px;
+}
+
+.form-section-title p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.booking-submit {
+  width: 100%;
+  margin-top: 5px;
+}
+
+.booking-success {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 7px;
+  color: #31704a;
+  background: #e9f4eb;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.estimate-card {
+  padding: 27px 25px;
+  border-radius: 15px;
+  color: var(--white);
+  background: linear-gradient(155deg, #674a37, #453125);
+  box-shadow: 0 12px 30px rgba(67, 45, 28, 0.15);
+}
+
+.estimate-card .eyebrow {
+  color: #e7c7a8;
+}
+
+.estimate-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin-top: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  color: #e7c7a8;
+  font-family: var(--display);
+  font-size: 20px;
+}
+
+.estimate-caption {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+}
+
+.estimate-amount {
+  margin-top: 3px;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -1.6px;
+}
+
+.estimate-divider {
+  height: 1px;
+  margin: 22px 0 16px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.estimate-summary {
+  display: flex;
+  justify-content: space-between;
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.estimate-footnote {
+  margin-top: 22px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .booking-page,
+  .parcels-page,
+  .agent-page {
+    padding: 42px 22px 55px;
+  }
+
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .estimate-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 15px;
+  }
+
+  .estimate-icon {
+    display: none;
+  }
+
+  .estimate-caption {
+    grid-column: 1;
+  }
+
+  .estimate-amount {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .estimate-divider,
+  .estimate-summary,
+  .estimate-footnote {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .booking-page,
+  .parcels-page,
+  .agent-page {
+    padding: 34px 16px 45px;
+  }
+
+  .page-heading {
+    margin-bottom: 25px;
+  }
+
+  .heading-stamp {
+    width: 64px;
+    height: 64px;
+  }
+
+  .booking-card {
+    padding: 23px 18px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

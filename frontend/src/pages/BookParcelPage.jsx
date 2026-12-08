@@ -1,0 +1,112 @@
+import { useState } from 'react'
+import './BookParcelPage.css'
+
+const hubs = [
+  { name: 'Ahmedabad Central Hub', city: 'Ahmedabad' },
+  { name: 'Vadodara Hub', city: 'Vadodara' },
+  { name: 'Surat Hub', city: 'Surat' },
+]
+
+function BookParcelPage() {
+  const [originHub, setOriginHub] = useState(hubs[0].name)
+  const [destinationCity, setDestinationCity] = useState('')
+  const [weightKg, setWeightKg] = useState('1')
+  const [serviceType, setServiceType] = useState('standard')
+  const [submitted, setSubmitted] = useState(false)
+
+  const estimatedCharge = Math.round((50 + 20 * Number(weightKg)) * (serviceType === "express" ? 1.5 : 1))
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    setSubmitted(true)
+  }
+
+  return (
+    <section className="booking-page">
+      <div className="page-heading">
+        <div>
+          <span className="eyebrow">SEND SOMETHING GOOD</span>
+          <h1>Book a parcel</h1>
+          <p>Tell us where it&apos;s going. We&apos;ll take care of the rest.</p>
+        </div>
+        <div className="heading-stamp" aria-hidden="true">✦<span>swift<br />delivery</span></div>
+      </div>
+
+      <div className="booking-layout">
+        <form className="booking-card" onSubmit={handleSubmit}>
+          <div className="form-section-title">
+            <span className="step-number">01</span>
+            <div><h2>Parcel journey</h2><p>Choose your pickup point and destination.</p></div>
+          </div>
+
+          <label htmlFor="origin-hub">Origin hub</label>
+          <select id="origin-hub" onChange={(event) => setOriginHub(event.target.value)} value={originHub}>
+            {hubs.map((hub) => (
+              <option key={hub.name} value={hub.name}>{hub.name} — {hub.city}</option>
+            ))}
+          </select>
+
+          <label htmlFor="destination-city">Destination city</label>
+          <input
+            id="destination-city"
+            onChange={(event) => { setDestinationCity(event.target.value); setSubmitted(false) }}
+            placeholder="Where should we deliver?"
+            required
+            value={destinationCity}
+          />
+
+          <div className="form-row">
+            <div>
+              <label htmlFor="weight-kg">Weight in kg</label>
+              <input
+                id="weight-kg"
+                max="30"
+                min="0.1"
+                onChange={(event) => { setWeightKg(event.target.value); setSubmitted(false) }}
+                required
+                step="0.1"
+                type="number"
+                value={weightKg}
+              />
+            </div>
+            <div>
+              <label htmlFor="service-type">Service type</label>
+              <select
+                id="service-type"
+                onChange={(event) => { setServiceType(event.target.value); setSubmitted(false) }}
+                value={serviceType}
+              >
+                <option value="standard">Standard</option>
+                <option value="express">Express</option>
+              </select>
+            </div>
+          </div>
+
+          <button className="primary-button booking-submit" type="submit">
+            Confirm booking <span aria-hidden="true">→</span>
+          </button>
+          {submitted && (
+            <p className="booking-success" role="status">
+              Demo booking ready from {originHub}. Estimated charge: ₹{estimatedCharge}.
+            </p>
+          )}
+        </form>
+
+        <aside className="estimate-card">
+          <span className="eyebrow light-eyebrow">YOUR ESTIMATE</span>
+          <div className="estimate-icon" aria-hidden="true">₹</div>
+          <p className="estimate-caption">Estimated delivery charge</p>
+          <p className="estimate-amount">₹{estimatedCharge}</p>
+          <div className="estimate-divider" />
+          <div className="estimate-summary">
+            <span>{serviceType === 'express' ? 'Express service' : 'Standard service'}</span>
+            <span>{weightKg || '0'} kg</span>
+          </div>
+          <p className="estimate-footnote">Your estimate updates as you change the parcel details.</p>
+        </aside>
+      </div>
+    </section>
+  )
+}
+
+export default BookParcelPage

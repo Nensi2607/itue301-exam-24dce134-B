@@ -1,0 +1,134 @@
+.site-header {
+  width: 100%;
+  min-height: 78px;
+  padding: 0 clamp(20px, 6vw, 88px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  box-sizing: border-box;
+}
+
+.brand,
+.login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brown-dark);
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.brand-accent {
+  color: var(--clay);
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 11px 11px 11px 3px;
+  color: var(--white);
+  background: var(--brown);
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 40px);
+}
+
+.nav-link {
+  position: relative;
+  padding: 29px 0 26px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--brown-dark);
+}
+
+.nav-link.active::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--clay);
+  content: '';
+}
+
+.header-account {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.welcome-name {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.logout-button {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--brown-dark);
+  background: var(--white);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.logout-button:hover {
+  border-color: var(--brown);
+  background: var(--cream);
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    min-height: auto;
+    padding: 15px 20px 0;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  .nav-link {
+    padding: 13px 0 12px;
+  }
+
+  .header-account {
+    margin-left: auto;
+    gap: 10px;
+  }
+
+  .welcome-name {
+    display: none;
+  }
+}

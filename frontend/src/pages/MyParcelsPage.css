@@ -1,0 +1,33 @@
+.parcels-list {
+  display: grid;
+  gap: 15px;
+}
+
+.parcel-count {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 17px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--white);
+}
+
+.parcel-count strong {
+  color: var(--brown);
+  font-family: var(--display);
+  font-size: 29px;
+  font-weight: 600;
+}
+
+.parcel-count span {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.sample-note {
+  margin-top: 19px;
+  color: #9b938a;
+  font-size: 11px;
+}

@@ -1,0 +1,152 @@
+.shift-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #dfeadd;
+  border-radius: 30px;
+  color: #47764b;
+  background: #f1f7f0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.agent-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--white);
+}
+
+.stat-card > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stat-card strong {
+  margin: 10px 0 4px;
+  color: var(--brown-dark);
+  font-family: var(--display);
+  font-size: 35px;
+  font-weight: 600;
+}
+
+.stat-card small {
+  color: #978d82;
+  font-size: 10px;
+}
+
+.queue-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.queue-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 23px 25px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.queue-heading h2 {
+  margin: 0 0 5px;
+  color: var(--brown-dark);
+  font-family: var(--display);
+  font-size: 18px;
+}
+
+.queue-heading p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.queue-date {
+  color: #93887d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.queue-table-wrap {
+  overflow-x: auto;
+}
+
+.queue-card table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.queue-card th,
+.queue-card td {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 11px;
+}
+
+.queue-card th {
+  color: #978d82;
+  background: #fdfbf9;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.queue-card td {
+  color: var(--brown);
+}
+
+.queue-card tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tracking-cell {
+  color: var(--brown-dark) !important;
+  font-weight: 700;
+}
+
+.queue-status {
+  padding: 5px 8px;
+  border-radius: 20px;
+  color: #98601f;
+  background: #fff2df;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+@media (max-width: 650px) {
+  .agent-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 17px 19px;
+  }
+
+  .stat-card strong {
+    margin: 4px 0;
+    font-size: 28px;
+  }
+
+  .queue-heading {
+    align-items: flex-start;
+    padding: 18px;
+  }
+}
