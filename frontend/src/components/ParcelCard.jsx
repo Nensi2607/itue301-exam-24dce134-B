@@ -1,7 +1,6 @@
 import './ParcelCard.css'
 
 function ParcelCard({
-  _id,
   trackingId,
   destinationCity,
   weightKg,
@@ -47,7 +46,7 @@ function ParcelCard({
       {status === 'booked' && (
         <button
           className="cancel-button"
-          onClick={() => onCancel(trackingId, _id)}
+          onClick={() => onCancel(trackingId)}
           type="button"
         >
           Cancel parcel

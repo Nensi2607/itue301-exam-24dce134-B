@@ -8,12 +8,11 @@ export function AuthProvider({ children }) {
     role: null,
   })
 
-  const login = useCallback(({ name, email, role }) => {
-    const customer = { name, email, role }
+  const login = useCallback(({ customer, token }) => {
     setSession({
       customer,
-      role,
-      token: `demo-token-${Date.now()}`,
+      role: customer.role,
+      token,
     })
   }, [])
 

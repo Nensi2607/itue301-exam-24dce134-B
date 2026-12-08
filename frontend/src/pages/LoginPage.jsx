@@ -1,24 +1,48 @@
 import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
+import { apiRequest } from '../services/api'
 import './LoginPage.css'
 
 function LoginPage() {
   const { token, role, login } = useAuth()
   const navigate = useNavigate()
-  const [name, setName] = useState('Aarav Patel')
-  const [email, setEmail] = useState('aarav@example.com')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [selectedRole, setSelectedRole] = useState('customer')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   if (token) {
     return <Navigate to={role === 'agent' ? '/agent' : '/book'} replace />
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
-    login({ name: name.trim(), email: email.trim(), role: selectedRole })
-    navigate(selectedRole === 'agent' ? '/agent' : '/book', { replace: true })
+    setLoading(true)
+    setError('')
+
+    try {
+      const response = await apiRequest('/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email: email.trim(), password }),
+      })
+      const responseData = await response.json()
+
+      if (!response.ok) {
+        throw new Error(responseData.message || 'Unable to sign in. Please try again.')
+      }
+
+      if (!responseData.token || !responseData.customer) {
+        throw new Error('The server returned an invalid login response.')
+      }
+
+      login({ customer: responseData.customer, token: responseData.token })
+      navigate(responseData.customer.role === 'agent' ? '/agent' : '/book', { replace: true })
+    } catch (requestError) {
+      setError(requestError.message || 'Unable to sign in. Please try again.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -43,18 +67,9 @@ function LoginPage() {
         <div className="login-card">
           <span className="eyebrow">WELCOME TO SWIFTPARCEL</span>
           <h2>Sign in to continue</h2>
-          <p className="login-intro">Use the demo form to explore the customer and agent experience.</p>
+          <p className="login-intro">Sign in with your SwiftParcel account to manage deliveries.</p>
 
           <form onSubmit={handleSubmit}>
-            <label htmlFor="login-name">Your name</label>
-            <input
-              id="login-name"
-              onChange={(event) => setName(event.target.value)}
-              placeholder="e.g. Aarav Patel"
-              required
-              value={name}
-            />
-
             <label htmlFor="login-email">Email address</label>
             <input
               id="login-email"
@@ -75,27 +90,14 @@ function LoginPage() {
               value={password}
             />
 
-            <label htmlFor="login-role">Sign in as</label>
-            <select
-              id="login-role"
-              onChange={(event) => setSelectedRole(event.target.value)}
-              value={selectedRole}
-            >
-              <option value="customer">Customer</option>
-              <option value="agent">Delivery agent</option>
-            </select>
-
-            <button className="primary-button login-submit" type="submit">
-              Continue <span aria-hidden="true">→</span>
+            <button className="primary-button login-submit" disabled={loading} type="submit">
+              {loading ? 'Signing in…' : 'Continue'} <span aria-hidden="true">→</span>
             </button>
           </form>
 
-          <div className="demo-hint">
-            <span className="hint-dot" />
-            Temporary demo sign-in — no account or API required.
-          </div>
+          {error && <p className="login-error" role="alert">{error}</p>}
+          <p className="login-footnote">Use the registered email and password for your account.</p>
         </div>
-        <p className="login-footnote">SwiftParcel Courier Booking &amp; Tracking</p>
       </section>
     </main>
   )

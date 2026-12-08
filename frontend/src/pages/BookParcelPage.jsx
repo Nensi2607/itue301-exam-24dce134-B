@@ -1,17 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { apiRequest } from '../services/api'
 import './BookParcelPage.css'
 
-const hubs = [
-  { name: 'Ahmedabad Central Hub', city: 'Ahmedabad' },
-  { name: 'Vadodara Hub', city: 'Vadodara' },
-  { name: 'Surat Hub', city: 'Surat' },
-]
-
 function BookParcelPage() {
-  const [originHub, setOriginHub] = useState(hubs[0].name)
+  const [hubs, setHubs] = useState([])
+  const [originHubId, setOriginHubId] = useState('')
+  const [hubsLoading, setHubsLoading] = useState(true)
+  const [hubsError, setHubsError] = useState('')
   const [destinationCity, setDestinationCity] = useState('')
   const [weightKg, setWeightKg] = useState('1')
   const [serviceType, setServiceType] = useState('standard')
@@ -20,6 +17,50 @@ function BookParcelPage() {
   const [trackingId, setTrackingId] = useState('')
   const { token, logout } = useAuth()
   const navigate = useNavigate()
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function loadHubs() {
+      setHubsLoading(true)
+      setHubsError('')
+
+      try {
+        const response = await apiRequest('/hubs', { signal: controller.signal })
+
+        if (response.status === 401) {
+          logout()
+          navigate('/', { replace: true })
+          return
+        }
+
+        const responseData = await response.json()
+        if (!response.ok) {
+          throw new Error(responseData.message || 'Unable to load hubs.')
+        }
+
+        const availableHubs = responseData.hubs ?? responseData.data?.hubs ?? responseData.data
+        if (!Array.isArray(availableHubs)) {
+          throw new Error('The server returned an invalid hubs response.')
+        }
+
+        const operationalHubs = availableHubs.filter((hub) => hub.isOperational)
+        setHubs(operationalHubs)
+        setOriginHubId(operationalHubs[0]?._id || '')
+      } catch (requestError) {
+        if (requestError.name !== 'AbortError') {
+          setHubsError(requestError.message || 'Unable to load hubs.')
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setHubsLoading(false)
+        }
+      }
+    }
+
+    loadHubs()
+    return () => controller.abort()
+  }, [logout, navigate])
 
   const estimatedCharge = Math.round((50 + 20 * Number(weightKg)) * (serviceType === "express" ? 1.5 : 1))
 
@@ -34,7 +75,7 @@ function BookParcelPage() {
         method: 'POST',
         token,
         body: JSON.stringify({
-          originHub,
+          originHubId,
           destinationCity: destinationCity.trim(),
           weightKg: Number(weightKg),
           serviceType,
@@ -88,11 +129,22 @@ function BookParcelPage() {
           </div>
 
           <label htmlFor="origin-hub">Origin hub</label>
-          <select id="origin-hub" onChange={(event) => setOriginHub(event.target.value)} value={originHub}>
+          <select
+            disabled={hubsLoading || hubs.length === 0}
+            id="origin-hub"
+            onChange={(event) => setOriginHubId(event.target.value)}
+            required
+            value={originHubId}
+          >
             {hubs.map((hub) => (
-              <option key={hub.name} value={hub.name}>{hub.name} — {hub.city}</option>
+              <option key={hub._id} value={hub._id}>{hub.name} — {hub.city}</option>
             ))}
           </select>
+          {hubsLoading && <p className="booking-hub-message" role="status">Loading available hubs…</p>}
+          {hubsError && <p className="booking-error" role="alert">{hubsError}</p>}
+          {!hubsLoading && !hubsError && hubs.length === 0 && (
+            <p className="booking-error" role="alert">No operational hubs are available right now.</p>
+          )}
 
           <label htmlFor="destination-city">Destination city</label>
           <input
@@ -130,7 +182,11 @@ function BookParcelPage() {
             </div>
           </div>
 
-          <button className="primary-button booking-submit" disabled={booking} type="submit">
+          <button
+            className="primary-button booking-submit"
+            disabled={booking || hubsLoading || hubs.length === 0}
+            type="submit"
+          >
             {booking ? 'Booking…' : 'Confirm booking'} <span aria-hidden="true">→</span>
           </button>
           {bookingError && <p className="booking-error" role="alert">{bookingError}</p>}

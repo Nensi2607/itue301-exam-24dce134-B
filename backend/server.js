@@ -4,6 +4,7 @@ require('dotenv').config({ path: path.join(__dirname, '.env') })
 const cors = require('cors')
 const express = require('express')
 const connectDB = require('./config/db')
+const registerNotificationListener = require('./listeners/notificationListener')
 const authRoutes = require('./routes/authRoutes')
 const hubRoutes = require('./routes/hubRoutes')
 const parcelRoutes = require('./routes/parcelRoutes')
@@ -39,9 +40,11 @@ app.use((error, req, res, next) => {
   }
 
   if (error.name === 'ValidationError') {
+    const messages = Object.values(error.errors || {}).map((validationError) => validationError.message)
+
     return res.status(400).json({
       success: false,
-      message: 'The submitted data is invalid',
+      message: messages.length ? messages.join('; ') : error.message,
     })
   }
 
@@ -78,6 +81,7 @@ async function startServer() {
   }
 
   await connectDB()
+  registerNotificationListener()
 
   const port = Number(process.env.PORT) || 5000
   return app.listen(port, () => {

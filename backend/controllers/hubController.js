@@ -1,7 +1,16 @@
 const Hub = require('../models/Hub')
+const hubsCache = require('../config/cache')
 
 async function listHubs(req, res) {
+  const cachedHubs = hubsCache.get('hubs:all')
+  if (cachedHubs !== undefined) {
+    res.set('X-Cache', 'HIT')
+    return res.status(200).json({ success: true, hubs: cachedHubs })
+  }
+
   const hubs = await Hub.find().sort({ city: 1, name: 1 }).lean()
+  hubsCache.set('hubs:all', hubs)
+  res.set('X-Cache', 'MISS')
   return res.status(200).json({ success: true, hubs })
 }
 
@@ -31,6 +40,7 @@ async function updateHub(req, res) {
     return res.status(404).json({ success: false, message: 'Hub not found' })
   }
 
+  hubsCache.del('hubs:all')
   return res.status(200).json({ success: true, hub })
 }
 

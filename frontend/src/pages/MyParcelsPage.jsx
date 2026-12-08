@@ -60,7 +60,10 @@ function MyParcelsPage() {
     return () => controller.abort()
   }, [token, logout])
 
-  async function cancelParcel(trackingId, parcelId) {
+  async function cancelParcel(trackingId) {
+    const parcelToCancel = parcels.find((parcel) => parcel.trackingId === trackingId)
+    const parcelId = parcelToCancel?._id
+
     if (!parcelId) {
       setError('Unable to cancel this parcel. Please try again.')
       return
@@ -152,7 +155,12 @@ function MyParcelsPage() {
           {filteredParcels.map((parcel) => (
             <ParcelCard
               key={parcel._id}
-              {...parcel}
+              trackingId={parcel.trackingId}
+              destinationCity={parcel.destinationCity}
+              weightKg={parcel.weightKg}
+              serviceType={parcel.serviceType}
+              status={parcel.status}
+              charge={parcel.charge}
               onCancel={cancelParcel}
             />
           ))}
